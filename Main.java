@@ -92,11 +92,19 @@ public class Main {
 
       } else if (choice == 2) {
         // deposit: get a valid amount, then add it to the balance
-        account.deposit(getAmount("Please enter the amount you would like to deposit: "));
+        try{
+          account.deposit(getAmount("Please enter the amount you would like to deposit: "));
+        } catch(IllegalArgumentException e){
+          System.out.println("Error: " + e.getMessage());
+        }
 
       } else if (choice == 3) {
         // withdraw: processWithdrawal applies the overdraft fee if needed
-        account.processWithdrawal(getAmount("Please enter the amount to withdraw: "));
+        try{
+          account.processWithdrawal(getAmount("Please enter the amount to withdraw: "));
+        } catch(IllegalArgumentException e){
+          System.out.println("Error: " + e.getMessage());
+        }
       } else {
         // exit
         System.out.println("Goodbye!");

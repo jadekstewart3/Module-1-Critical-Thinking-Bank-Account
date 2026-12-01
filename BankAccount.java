@@ -3,20 +3,27 @@
  * It stores the account holder's name, account ID, and balance,
  * and provides basic deposit and withdrawal operations.
  */
-public class BankAccount {
- private String firstName;
- private String lastName;
- private int accountID;
- private double balance;
+ public class BankAccount {
+  private String firstName;
+  private String lastName;
+  private Integer accountID;
+  private double balance;
 
   /**
    * Creates a new account for the given holder. Every new account
    * starts with a balance of zero.
    */
-  public BankAccount(String firstName, String lastName, int accountID){
+  public BankAccount(String firstName, String lastName, Integer accountID){
     this.firstName = firstName;
     this.lastName = lastName;
     this.accountID = accountID;
+    this.balance = 0;
+  }
+
+  public BankAccount(){
+    this.firstName = "";
+    this.lastName = "";
+    this.accountID = null;
     this.balance = 0;
   }
 
@@ -45,7 +52,7 @@ public class BankAccount {
     return lastName;
   }
 
-  public int getAccountID(){
+  public Integer getAccountID(){
     return accountID;
   }
 
@@ -60,6 +67,7 @@ public class BankAccount {
    * Returns the updated balance.
    */
   public double deposit(double amount){
+    positiveAmountCheck(amount);
     balance += amount;
     return balance;
   }
@@ -70,16 +78,28 @@ public class BankAccount {
    * Returns the updated balance.
    */
   public double withdrawal(double amount){
+    positiveAmountCheck(amount);
     balance -= amount;
     return balance;
+  }
+
+  protected void positiveAmountCheck(double amount){
+    if(amount <= 0){
+      throw new IllegalArgumentException("Amount must be greater than zero");
+    }
   }
 
   // Prints all account information
   public void accountSummary(){
     System.out.println("First Name: " + firstName);
     System.out.println("Last Name: " + lastName);
-    System.out.println("Account id: " + accountID);
+    if(accountID == null){
+      System.out.println("Account id has not been set.");
+    } else {
+      System.out.println("Account id: " + accountID);
+    }
     System.out.printf("Balance: $%.2f%n", balance);
+
   }
 
 }
