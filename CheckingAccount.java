@@ -45,7 +45,7 @@ public class CheckingAccount extends BankAccount{
   // Prints the inherited account details, then the checking-specific interest rate
   public void displayAccount(){
     super.accountSummary();
-    System.out.printf("Interest Rate: %.1f%%%n", (interestRate * 100));
+    System.out.printf("Interest Rate: %.2f%%%n", (interestRate * 100));
     System.out.println("--------------------------------");
   }
 
