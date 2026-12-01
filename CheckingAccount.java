@@ -27,6 +27,7 @@ public class CheckingAccount extends BankAccount{
    * Returns the updated balance.
    */
   public double processWithdrawal(double amount){
+    positiveAmountCheck(amount);
     if(amount > getBalance()){
       // overdraft: take out the amount plus the fee in a single withdrawal
       withdrawal(amount + overdraftFee);
