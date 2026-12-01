@@ -89,6 +89,14 @@
     }
   }
 
+  protected String formatMoney(double amount){
+    if(amount < 0){
+      return String.format("-$%.2f", Math.abs(amount));
+    } else {
+      return String.format("$%.2f", amount);
+    }
+  }
+
   // Prints all account information
   public void accountSummary(){
     System.out.println("First Name: " + firstName);
@@ -98,7 +106,7 @@
     } else {
       System.out.println("Account id: " + accountID);
     }
-    System.out.printf("Balance: $%.2f%n", balance);
+    System.out.println("Balance: " + formatMoney(balance));
 
   }
 

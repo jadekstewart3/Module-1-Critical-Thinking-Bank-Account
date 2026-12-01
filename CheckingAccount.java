@@ -31,12 +31,12 @@ public class CheckingAccount extends BankAccount{
     if(amount > getBalance()){
       // overdraft: take out the amount plus the fee in a single withdrawal
       withdrawal(amount + overdraftFee);
-      System.out.printf("You have overdrafted your account. Overdraft fee of $%.2f applied! Balance: $%.2f%n", overdraftFee, getBalance());
+      System.out.printf("You have overdrafted your account. Overdraft fee of $%.2f applied! Balance: $%.2f%n", overdraftFee, formatMoney(getBalance()));
       return getBalance();
     }else{
       // enough money in the account: normal withdrawal, no fee
       withdrawal(amount);
-      System.out.printf("You have a remaining balance of $%.2f \n", getBalance());
+      System.out.printf("You have a remaining balance of $%.2f \n", formatMoney(getBalance()));
       return getBalance();
     }
   }
@@ -44,7 +44,7 @@ public class CheckingAccount extends BankAccount{
   // Prints the inherited account details, then the checking-specific interest rate
   public void displayAccount(){
     super.accountSummary();
-    System.out.println("Interest Rate: " + interestRate);
+    System.out.printf("Interest Rate: %.1f%%%n", interestRate);
     System.out.println("--------------------------------");
   }
 
