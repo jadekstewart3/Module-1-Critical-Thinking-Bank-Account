@@ -6,7 +6,7 @@
  public class BankAccount {
   private String firstName;
   private String lastName;
-  private Integer accountID;
+  private Integer accountID; // Integer instead of int so a blank account can show the ID hasn't been set
   private double balance;
 
   /**
@@ -20,6 +20,11 @@
     this.balance = 0;
   }
 
+  /**
+   * Zero-argument constructor. Creates an empty account with blank names,
+   * no account ID (null), and a balance of zero. Details can be filled
+   * in later using the setters.
+   */
   public BankAccount(){
     this.firstName = "";
     this.lastName = "";
@@ -83,12 +88,22 @@
     return balance;
   }
 
+  /**
+   * Guard clause used before any balance change. Throws an
+   * IllegalArgumentException if the amount is zero or negative.
+   * Protected so subclasses like CheckingAccount can reuse it.
+   */
   protected void positiveAmountCheck(double amount){
     if(amount <= 0){
       throw new IllegalArgumentException("Amount must be greater than zero");
     }
   }
 
+  /**
+   * Formats an amount as currency with commas and two decimal places
+   * (e.g. 1234.5 -> "$1,234.50"). Negative amounts put the minus sign
+   * before the dollar sign (e.g. "-$30.00").
+   */
   protected String formatMoney(double amount){
     if(amount < 0){
       return String.format("-$%,.2f", Math.abs(amount));

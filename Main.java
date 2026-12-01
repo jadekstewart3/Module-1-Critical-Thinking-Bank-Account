@@ -9,15 +9,22 @@ public class Main {
   // lowest and highest valid menu options
   static final int MIN = 1;
   static final int MAX = 4;
+  // shared Scanner for all user input; only one is created so System.in isn't closed early
   static Scanner scnr = new Scanner(System.in);
   // test account used for the whole program run
   static CheckingAccount account = new CheckingAccount("Hannah", "Banana", 8675309);
-
+  
   public static void main(String[] args) {
-    // demonstrate setters and getters
+    // show the account as it was created
     System.out.println("Original account:");
     account.displayAccount();
 
+    // demonstrate the zero-argument constructor (blank names, no ID, $0.00)
+    System.out.println("No argument constructor account:");
+    BankAccount blankAccount = new BankAccount();
+    blankAccount.accountSummary();
+
+    // demonstrate setters and getters
     account.setFirstName("Hannah Marie");
     account.setLastName("Montana");
     account.setAccountID(1234567);
@@ -95,6 +102,7 @@ public class Main {
         try{
           account.deposit(getAmount("Please enter the amount you would like to deposit: "));
         } catch(IllegalArgumentException e){
+          // backup in case positiveAmountCheck() rejects the amount
           System.out.println("Error: " + e.getMessage());
         }
 
@@ -103,10 +111,11 @@ public class Main {
         try{
           account.processWithdrawal(getAmount("Please enter the amount to withdraw: "));
         } catch(IllegalArgumentException e){
+          // backup in case positiveAmountCheck() rejects the amount
           System.out.println("Error: " + e.getMessage());
         }
       } else {
-        // exit
+        // exit: say goodbye and close the Scanner since input is no longer needed
         System.out.println("Goodbye!");
         scnr.close();
       }

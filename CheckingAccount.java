@@ -4,7 +4,7 @@
  * charging a flat fee whenever a withdrawal exceeds the balance.
  */
 public class CheckingAccount extends BankAccount{
-  private double interestRate;
+  private double interestRate; // stored as a decimal (0.02 = 2%)
   private final double overdraftFee = 30.00; // flat fee charged on every overdraft
 
   // Creates a checking account with a specific interest rate.
