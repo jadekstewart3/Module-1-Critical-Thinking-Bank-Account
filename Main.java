@@ -16,13 +16,22 @@ public class Main {
   
   public static void main(String[] args) {
     // show the account as it was created
+    System.out.println("--------------------------------");
     System.out.println("Original account:");
     account.displayAccount();
+    System.out.println("--------------------------------");
 
     // demonstrate the zero-argument constructor (blank names, no ID, $0.00)
     System.out.println("No argument constructor account:");
     BankAccount blankAccount = new BankAccount();
     blankAccount.accountSummary();
+    System.out.println("Testing class level validation:");
+    try {
+      blankAccount.deposit(-50);
+    } catch (IllegalArgumentException e) {
+      System.out.println("Error: " + e.getMessage());
+    }
+    System.out.println("--------------------------------");
 
     // demonstrate setters and getters
     account.setFirstName("Hannah Marie");
