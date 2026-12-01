@@ -91,9 +91,9 @@
 
   protected String formatMoney(double amount){
     if(amount < 0){
-      return String.format("-$%.2f", Math.abs(amount));
+      return String.format("-$%,.2f", Math.abs(amount));
     } else {
-      return String.format("$%.2f", amount);
+      return String.format("$%,.2f", amount);
     }
   }
 
