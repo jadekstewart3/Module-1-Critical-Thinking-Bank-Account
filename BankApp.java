@@ -63,7 +63,11 @@ public class BankApp {
     }
     // create the account and add the starting balance to it
     CheckingAccount account = new CheckingAccount("Zack", "Danger", 8675309);
-    account.deposit(starting);
+    
+    // UPDATED: only deposit when there's money to add, so a $0 start skips it
+    if(starting > 0){
+      account.deposit(starting);
+    }
     balanceLabel.setText(String.format("Balance: $%.2f", account.getBalance()));
 
 
