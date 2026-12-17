@@ -99,7 +99,7 @@ public class Main {
    */
   public static void mainMenu() {
     int choice = 0;
-    while (choice != 4) {
+    while (choice != MAX) {
       choice = getMenuChoice(MIN, MAX);
 
       if (choice == 1) {
