@@ -23,6 +23,8 @@ public class BankApp {
     JLabel balanceLabel = new JLabel("Balance: $0.0");
     JButton depositButton = new JButton("Deposit");
     JButton withdrawButton = new JButton("Withdraw");
+    // UPDATED: separate label for error messages so the balance stays visible
+    JLabel statusLabel = new JLabel(" ");
     JButton exitButton = new JButton("Exit");
 
     // add each component to the panel in the order they should appear
@@ -32,6 +34,7 @@ public class BankApp {
     panel.add(balanceLabel);
     panel.add(depositButton);
     panel.add(withdrawButton);
+    panel.add(statusLabel);
     panel.add(exitButton);
 
 
@@ -63,12 +66,12 @@ public class BankApp {
     }
     // create the account and add the starting balance to it
     CheckingAccount account = new CheckingAccount("Zack", "Danger", 8675309);
-    
     // UPDATED: only deposit when there's money to add, so a $0 start skips it
     if(starting > 0){
       account.deposit(starting);
     }
     balanceLabel.setText(String.format("Balance: $%.2f", account.getBalance()));
+ 
 
 
     // Show Balance button: displays the current balance in the balance label
@@ -78,20 +81,22 @@ public class BankApp {
       }
     });
 
-    // Deposit button: reads the amount field, deposits it, and updates the balance label
+    // Deposit button: reads the amount field, deposits it, and updates the balnce label
     depositButton.addActionListener(new ActionListener() {
-      public void actionPerformed(ActionEvent e){
+      public void actionPerformed(ActionEvent e) {
         try {
           double amount = Double.parseDouble(amountField.getText());
-          if(amount > 0){
+          if (amount > 0) {
             account.deposit(amount);
             balanceLabel.setText(String.format("Balance: $%.2f", account.getBalance()));
+            statusLabel.setText(" "); // UPDATED: clear any old error after a success
           } else {
-            balanceLabel.setText("Please enter a positive number to deposit.");
+            // UPDATED: errors go to the status label so the balance stays visible
+            statusLabel.setText("Please e nter a positive number to deposit.");
           }
         } catch(NumberFormatException ex){
           // the amount field was empty or not a number
-          balanceLabel.setText("Please enter a valid number.");
+          statusLabel.setText("Please enter a valid number."); // UPDATED
         }
       }
     });
@@ -99,20 +104,23 @@ public class BankApp {
     // Withdraw button: reads the amount field, withdraws it using the
     // CheckingAccount rules, and updates the balance label
     withdrawButton.addActionListener(new ActionListener() {
-      public void actionPerformed(ActionEvent e){
-        try{
+      public void actionPerformed(ActionEvent e) {
+        try {
           double amount = Double.parseDouble(amountField.getText());
-          // processWithdrawal() returns a message (including any overdraft fee), so show it to the user
-          if(amount > 0){
+          // processWithdrawal() returns a message (including any overdraft fee), so show
+          // it to the user
+          if (amount > 0) {
             String message = account.processWithdrawal(amount);
             JOptionPane.showMessageDialog(null, message);
             balanceLabel.setText(String.format("Balance: $%.2f", account.getBalance()));
+            statusLabel.setText(" "); // UPDATED: clear any old error after a success
           } else {
-            balanceLabel.setText("Please enter a positive number to withdraw.");
+            // UPDATED: errors go to the status label so the balance stays visible
+            statusLabel.setText("Please e nter a positive number to withdraw.");
           }
         } catch(NumberFormatException ex){
           // the amount field was empty or not a number
-          balanceLabel.setText("Please enter a valid number.");
+          statusLabel.setText("Please enter a valid number."); // UPDATED
         }
       }
     });
