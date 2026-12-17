@@ -49,15 +49,16 @@ public class BankApp {
             System.exit(0);
           }
 
+          //UPDATED: allow a starting balance of $0, since a new account can begin as empty.
           // throws NumberFormatException if the input is not a number
           starting = Double.parseDouble(input);
-        if(starting > 0){
+        if(starting >= 0){
           valid = true;
         } else {
-          JOptionPane.showMessageDialog(null, "Please enter a number greater than 0.");
+          JOptionPane.showMessageDialog(null, "Please enter a number 0 or greater.");
         }
       } catch(NumberFormatException e) {
-        JOptionPane.showMessageDialog(null, "Please enter a number greater than 0.");
+        JOptionPane.showMessageDialog(null, "Please enter a number 0 or greater.");
       }
     }
     // create the account and add the starting balance to it
