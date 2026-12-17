@@ -42,7 +42,7 @@ public class BankAccount {
         this.firstName = firstName;
     }
 
-    public void setAccountID(int accountID) {
+    public void setAccountID(Integer accountID) {
         this.accountID = accountID;
     }
 
